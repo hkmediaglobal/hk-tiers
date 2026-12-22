@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#3B0713" />
+  <meta name="theme-color" content="#FAF6F5" />
   <title>HK Media — Real Estate Digital Pakistan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,9 @@
       --line-strong: rgba(212, 175, 55, 0.65);
       --wa: #18A957;
       --wa-dark: #128543;
+      --bar-bg: #FAF6F5;
+      --bar-ink: #1E1217;
+      --bar-line: rgba(90, 11, 28, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -43,10 +46,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(20, 11, 14, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 10px 16px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-line);
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,12 +63,11 @@
     }
 
     .logo-banner {
-      height: 38px;
-      max-width: 195px;
-      border-radius: 8px;
-      border: 1px solid var(--line-strong);
-      background: #FAF6F5;
-      padding: 3px 8px;
+      height: 40px;
+      max-width: 225px;
+      background: transparent;
+      border: none;
+      padding: 0;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -83,7 +84,7 @@
     @media (max-width: 520px) {
       .logo-banner {
         height: 34px;
-        max-width: 145px;
+        max-width: 165px;
       }
     }
 
@@ -105,9 +106,9 @@
     .btn-wa:hover { background: var(--wa-dark); }
 
     .menu-btn {
-      background: var(--surface);
-      color: var(--gold-soft);
-      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--bar-ink);
+      border: 1px solid var(--bar-line);
       border-radius: 10px;
       padding: 8px 11px;
       font-size: 15px;
@@ -116,16 +117,16 @@
 
     .drawer {
       display: none;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-line);
       padding: 10px 18px;
       flex-wrap: wrap;
       gap: 16px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .drawer.open { display: flex; }
-    .drawer a { color: var(--gold-soft); text-decoration: none; }
+    .drawer a { color: var(--burgundy); text-decoration: none; }
 
     .hero {
       background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 58%, var(--bg) 100%);
@@ -377,7 +378,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo-banner">
-        <img src="./logo.jpg?v=4" alt="HK Media — Real Estate Marketing" />
+        <img src="./logo.jpg?v=6" alt="HK Media — Real Estate Marketing" />
       </div>
     </div>
     <div class="nav-right">
