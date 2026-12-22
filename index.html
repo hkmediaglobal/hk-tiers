@@ -3,192 +3,387 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#5A0B1C" />
+  <meta name="theme-color" content="#3B0713" />
   <title>HK Media — Real Estate Digital Pakistan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --bg: #140B0E;
+      --surface: #1E1217;
+      --surface-2: #28151C;
       --burgundy: #5A0B1C;
-      --burgundy-dark: #370610;
+      --burgundy-dark: #340610;
       --gold: #D4AF37;
       --gold-soft: #F3DF9A;
-      --bg: #FAF6F5;
-      --surface: #FFFFFF;
-      --ink: #1D1216;
-      --muted: #67585D;
+      --ink: #F8F3F4;
+      --muted: #C2B2B7;
+      --line: rgba(212, 175, 55, 0.22);
+      --line-strong: rgba(212, 175, 55, 0.65);
       --wa: #18A957;
-      --line: rgba(90, 11, 28, 0.14);
+      --wa-dark: #128543;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       width: 100%;
       min-height: 100%;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
+      font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       font-variant-numeric: tabular-nums;
     }
+
     .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: #FFFFFF; border-bottom: 1px solid var(--line);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 11, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .seal {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--burgundy);
-      color: var(--gold-soft); display: grid; place-items: center;
-      font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 20px;
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--burgundy);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .brand strong { display: block; font-size: 14px; font-weight: 800; }
-    .brand span { display: block; font-size: 10px; letter-spacing: 0.9px; color: var(--muted); font-weight: 700; }
-    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .logo-fallback {
+      color: var(--gold-soft);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .brand strong { display: block; font-size: 14px; font-weight: 800; color: #FFFFFF; }
+    .brand span { display: block; font-size: 10px; letter-spacing: 0.9px; color: var(--gold-soft); font-weight: 700; }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
     .btn-wa {
-      background: var(--wa); color: #fff; border: none; border-radius: 10px;
-      padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none;
+      background: var(--wa);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
     }
+    .btn-wa:hover { background: var(--wa-dark); }
+
     .menu-btn {
-      background: #fff; border: 1px solid var(--line); border-radius: 10px;
-      padding: 8px 11px; font-size: 16px; cursor: pointer; color: var(--ink);
+      background: var(--surface);
+      color: var(--gold-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 15px;
+      cursor: pointer;
     }
+
     .drawer {
-      display: none; background: #fff; border-bottom: 1px solid var(--line);
-      padding: 10px 18px; flex-wrap: wrap; gap: 14px; font-size: 13px; font-weight: 600;
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
     }
     .drawer.open { display: flex; }
-    .drawer a { color: var(--burgundy); text-decoration: none; }
+    .drawer a { color: var(--gold-soft); text-decoration: none; }
 
     .hero {
-      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
-      color: #fff; text-align: center; padding: 44px 18px 40px;
+      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 58%, var(--bg) 100%);
+      text-align: center;
+      padding: 46px 18px 34px;
+      border-bottom: 1px solid var(--line);
     }
-    .badge {
-      display: inline-block; border: 1px solid rgba(212, 175, 55, 0.55);
-      color: var(--gold-soft); font-size: 11px; letter-spacing: 1px; font-weight: 700;
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(34px, 6.5vw, 52px);
-      font-weight: 700; line-height: 1.06; max-width: 720px; margin: 0 auto 14px;
-    }
-    .hero p { max-width: 580px; margin: 0 auto 24px; color: rgba(255,255,255,0.9); font-size: 15px; line-height: 1.55; }
-    .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 380px; margin: 0 auto; }
-    .btn-ghost {
-      width: 100%; text-align: center; text-decoration: none; color: #fff;
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.24);
-      padding: 13px 16px; border-radius: 12px; font-weight: 700; font-size: 14px;
-    }
-    .hero-cta .btn-wa { width: 100%; padding: 14px 16px; font-size: 14px; border-radius: 12px; }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 56px; }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line-strong);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(30px, 5.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      max-width: 740px;
+      margin: 0 auto 14px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 390px; margin: 0 auto; }
+    .hero-cta .btn-wa { width: 100%; padding: 13px 16px; font-size: 13.5px; }
+    .btn-ghost {
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 26px 16px 36px; }
+
     .stats {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 38px;
     }
     @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
     .stat {
-      background: #fff; border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 12px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
     }
-    .stat strong { display: block; color: var(--burgundy); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
-    .stat span { color: var(--muted); font-size: 12.5px; }
+    .stat strong { display: block; color: var(--gold-soft); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: 12px; }
 
     .sec-head { text-align: center; margin-bottom: 24px; }
-    .pill-light {
-      display: inline-block; background: #F5E9EC; color: var(--burgundy);
-      font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    .pill-gold {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--line-strong);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    .sec-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 14px; line-height: 1.5; }
+    .sec-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 4.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .sec-head p { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 14px; line-height: 1.55; }
 
     .tiers { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 42px; }
-    @media (min-width: 860px) { .tiers { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+    @media (min-width: 880px) { .tiers { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+
     .tier {
-      background: #fff; border: 1px solid var(--line); border-radius: 22px;
-      padding: 24px 20px; position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+
     .tier.popular {
-      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
-      color: #fff; border: 2px solid var(--gold); padding-top: 38px;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--burgundy-dark) 100%);
+      border: 1.5px solid var(--gold);
+      padding-top: 34px;
     }
+
     .pop-tag {
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-      background: var(--gold); color: #1D1216; font-size: 10px; font-weight: 800;
-      letter-spacing: 0.9px; padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #140B0E;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .tier-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.9px; color: var(--gold); margin-bottom: 6px; }
-    .tier:not(.popular) .tier-kicker { color: var(--burgundy); }
-    .tier h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; margin-bottom: 10px; }
-    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .price-row strong { font-size: 28px; font-weight: 800; color: var(--burgundy); line-height: 1.1; white-space: nowrap; }
-    .tier.popular .price-row strong { color: #fff; }
-    .price-row span { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .tier.popular .price-row span { color: var(--gold-soft); }
-    .tier p.sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
-    .tier.popular p.sub { color: rgba(255,255,255,0.88); }
-    .tier ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; margin-bottom: 18px; }
-    .tier ul li::before { content: "✓ "; color: var(--wa); font-weight: 800; }
-    .tier.popular ul li::before { color: var(--gold-soft); }
+
+    .tier-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; color: var(--gold); margin-bottom: 6px; }
+    .tier h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-row strong {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gold-soft);
+      white-space: nowrap;
+    }
+    .price-row span { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    .tier p.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .tier ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: var(--ink); margin-bottom: 18px; }
+    .tier ul li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+
     .note-box {
-      background: rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px;
-      font-size: 11.5px; color: var(--gold-soft); margin-bottom: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
     }
-    .btn-dark {
-      width: 100%; border: none; border-radius: 12px; padding: 13px 16px;
-      background: var(--burgundy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+
+    .btn-gold {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 12px 15px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
     }
-    .btn-vip { background: #1E1618; }
-    .tier.popular .btn-wa { width: 100%; padding: 14px 16px; border-radius: 12px; }
+    .btn-gold:hover { background: rgba(212, 175, 55, 0.24); }
+    .tier.popular .btn-wa { width: 100%; padding: 13px 15px; border-radius: 11px; font-size: 13.5px; }
 
     .steps { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 42px; }
     @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-    .step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
     .num {
-      width: 34px; height: 34px; border-radius: 9px; background: var(--burgundy);
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--burgundy); border: 1px solid var(--line-strong);
       color: var(--gold-soft); display: grid; place-items: center; font-weight: 800; margin-bottom: 12px;
     }
-    .step h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .step p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .step h3 { font-size: 16.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.55; }
 
     .form-wrap {
-      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
-      color: #fff; border-radius: 24px; padding: 32px 20px; text-align: center;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--burgundy-dark) 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 32px 20px;
+      text-align: center;
+      margin-bottom: 28px;
     }
     .form-card {
-      background: #fff; color: var(--ink); border-radius: 18px;
-      padding: 20px; max-width: 520px; margin: 20px auto 0; text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 520px;
+      margin: 20px auto 0;
+      text-align: left;
     }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 6px; }
+    .field label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--gold-soft); margin-bottom: 6px; }
     .field input, .field select {
-      width: 100%; border: 1px solid #D8CDD0; border-radius: 10px;
-      padding: 12px; font-size: 14px; font-family: inherit; color: var(--ink); background: #fff;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--bg);
     }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--gold-soft); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-soft); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="seal">HK</div>
+      <div class="logo-box" id="logoBox">
+        <img src="logo.png" alt="HK Media Logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        <span class="logo-fallback">HK</span>
+      </div>
       <div>
         <strong>HK Media</strong>
         <span>REAL ESTATE DIGITAL</span>
       </div>
     </div>
     <div class="nav-right">
-      <button type="button" class="btn-wa" onclick="openWA('Assalam-o-Alaikum! I want to book a free HK Media demo.')">WhatsApp</button>
+      <button type="button" class="btn-wa" onclick="openWA('Assalam-o-Alaikum! I want to connect regarding HK Media packages.')">Connect on WhatsApp</button>
       <button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
     </div>
   </header>
 
   <nav class="drawer" id="drawer">
-    <a href="#tiers">Pricing Tiers</a>
+    <a href="#tiers">Packages</a>
     <a href="#how">How It Works</a>
-    <a href="#consult">Free Consultation</a>
+    <a href="#consult">Consultation</a>
     <a href="https://hkmediaglobal.github.io/hk-card/" target="_blank" rel="noopener">Live Card Demo</a>
   </nav>
 
@@ -212,69 +407,75 @@
 
     <section id="tiers">
       <div class="sec-head">
-        <div class="pill-light">TRANSPARENT PRICING</div>
+        <div class="pill-gold">TRANSPARENT PRICING</div>
         <h2>3-Tier Growth System for Brokers &amp; Builders</h2>
         <p>Start with a high-converting PKR 10,000 Digital Property Card, then scale into done-for-you Meta ads and automated WhatsApp follow-ups.</p>
       </div>
 
       <div class="tiers">
         <article class="tier">
-          <div class="tier-kicker">TIER 1 • STARTER</div>
-          <h3>Digital Property Card</h3>
-          <div class="price-row"><strong>PKR 10,000</strong><span>one-time</span></div>
-          <p class="sub">Perfect for independent dealers and small agencies replacing messy PDFs.</p>
-          <ul>
-            <li>Branded mobile card with your agency logo &amp; colors</li>
-            <li>Active clickable property listings</li>
-            <li>Smart installment calculator (sliders &amp; tenure chips)</li>
-            <li>2-agent quick-switch desk</li>
-            <li>1-tap Save Contact (vCard) &amp; Copy Link</li>
-            <li>Brochure preview modal &amp; Google Maps pin</li>
-            <li>Direct WhatsApp callback &amp; booking form</li>
-            <li>24–48 hour live delivery</li>
-          </ul>
-          <button type="button" class="btn-dark" onclick="pickTier('Tier 1: Digital Property Card — PKR 10,000')">Order Card on WhatsApp</button>
+          <div>
+            <div class="tier-kicker">TIER 1 • STARTER</div>
+            <h3>Digital Property Card</h3>
+            <div class="price-row"><strong>PKR 10,000</strong><span>one-time</span></div>
+            <p class="sub">Perfect for independent dealers and small agencies replacing messy PDFs.</p>
+            <ul>
+              <li>Branded mobile card with your agency logo &amp; colors</li>
+              <li>Active clickable property listings</li>
+              <li>Smart installment calculator (sliders &amp; tenure chips)</li>
+              <li>2-agent quick-switch desk</li>
+              <li>1-tap Save Contact (vCard) &amp; Copy Link</li>
+              <li>Brochure preview modal &amp; Google Maps pin</li>
+              <li>Direct WhatsApp callback &amp; booking form</li>
+              <li>24–48 hour live delivery</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-gold" onclick="pickTier('Tier 1: Digital Property Card — PKR 10,000')">Order Card on WhatsApp</button>
         </article>
 
         <article class="tier popular">
-          <div class="pop-tag">MOST POPULAR • RECOMMENDED</div>
-          <div class="tier-kicker">TIER 2 • DONE-FOR-YOU</div>
-          <h3>Growth Funnel</h3>
-          <div class="price-row"><strong>PKR 50,000</strong><span>setup</span></div>
-          <p class="sub">Complete lead-generation engine for agencies ready to scale daily site visits.</p>
-          <ul>
-            <li>Everything in Tier 1 included</li>
-            <li>Custom domain setup &amp; branded link</li>
-            <li>Meta / Instagram Ads setup &amp; campaign strategy</li>
-            <li>Lead-qualification funnel (budget &amp; area filter)</li>
-            <li>Automated WhatsApp follow-up flow</li>
-            <li>Monthly performance review &amp; optimization</li>
-          </ul>
-          <div class="note-box">*Note: Meta/Instagram ad spend is billed separately to the client's ad account.</div>
+          <div>
+            <div class="pop-tag">MOST POPULAR • RECOMMENDED</div>
+            <div class="tier-kicker">TIER 2 • DONE-FOR-YOU</div>
+            <h3>Growth Funnel</h3>
+            <div class="price-row"><strong>PKR 50,000</strong><span>setup</span></div>
+            <p class="sub">Complete lead-generation engine for agencies ready to scale daily site visits.</p>
+            <ul>
+              <li>Everything in Tier 1 included</li>
+              <li>Custom domain setup &amp; branded link</li>
+              <li>Meta / Instagram Ads setup &amp; campaign strategy</li>
+              <li>Lead-qualification funnel (budget &amp; area filter)</li>
+              <li>Automated WhatsApp follow-up flow</li>
+              <li>Monthly performance review &amp; optimization</li>
+            </ul>
+            <div class="note-box">*Note: Meta/Instagram ad spend is billed separately to the client's ad account.</div>
+          </div>
           <button type="button" class="btn-wa" onclick="pickTier('Tier 2: Growth Funnel — PKR 50,000')">Start Growth Funnel</button>
         </article>
 
         <article class="tier">
-          <div class="tier-kicker">TIER 3 • BUILDERS &amp; TEAMS</div>
-          <h3>VIP Agency Partner</h3>
-          <div class="price-row"><strong>Custom</strong><span>retainer</span></div>
-          <p class="sub">Full-stack digital growth partner for developers, societies, and multi-agent brokerages.</p>
-          <ul>
-            <li>Everything in Tier 2 included</li>
-            <li>Full sales desk setup &amp; CRM routing</li>
-            <li>Multi-agent Digital Property Cards</li>
-            <li>Ongoing Meta/Instagram ad management</li>
-            <li>Weekly creative reels &amp; listing posts</li>
-            <li>Priority support &amp; weekly reporting</li>
-          </ul>
-          <button type="button" class="btn-dark btn-vip" onclick="pickTier('Tier 3: VIP Agency Partner — Custom Retainer')">Book VIP Call</button>
+          <div>
+            <div class="tier-kicker">TIER 3 • BUILDERS &amp; TEAMS</div>
+            <h3>VIP Agency Partner</h3>
+            <div class="price-row"><strong>Custom</strong><span>retainer</span></div>
+            <p class="sub">Full-stack digital growth partner for developers, societies, and multi-agent brokerages.</p>
+            <ul>
+              <li>Everything in Tier 2 included</li>
+              <li>Full sales desk setup &amp; CRM routing</li>
+              <li>Multi-agent Digital Property Cards</li>
+              <li>Ongoing Meta/Instagram ad management</li>
+              <li>Weekly creative reels &amp; listing posts</li>
+              <li>Priority support &amp; weekly reporting</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-gold" onclick="pickTier('Tier 3: VIP Agency Partner — Custom Retainer')">Book VIP Call</button>
         </article>
       </div>
     </section>
 
     <section id="how">
       <div class="sec-head">
-        <div class="pill-light">HOW IT WORKS</div>
+        <div class="pill-gold">HOW IT WORKS</div>
         <h2>From WhatsApp Details to Live Leads in 3 Steps</h2>
       </div>
       <div class="steps">
@@ -298,8 +499,8 @@
 
     <section class="form-wrap" id="consult">
       <div class="badge">FREE CONSULTATION</div>
-      <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,5vw,42px);font-weight:700;margin-bottom:8px;">Ready to Upgrade Your Real Estate Sales Desk?</h2>
-      <p style="color:rgba(255,255,255,0.88);font-size:14px;">Fill out this 15-second form to start your order or book a live demo directly on WhatsApp.</p>
+      <h2 style="font-size:clamp(26px,4.5vw,38px);font-weight:800;margin-bottom:8px;">Ready to Upgrade Your Real Estate Sales Desk?</h2>
+      <p style="color:var(--muted);font-size:13.5px;">Fill out this 15-second form to start your order or book a live demo directly on WhatsApp.</p>
 
       <div class="form-card">
         <div class="field">
@@ -321,6 +522,15 @@
         <button type="button" class="btn-wa" style="width:100%;padding:13px;border-radius:10px;" onclick="submitLead()">Continue on WhatsApp</button>
       </div>
     </section>
+
+    <footer class="footer">
+      <div>Powered by <strong>HK Media</strong> • Pakistan Real Estate Digital</div>
+      <div class="footer-links">
+        <a href="#tiers">Packages</a>
+        <a href="#how">How It Works</a>
+        <a href="#consult">Free Consultation</a>
+      </div>
+    </footer>
   </main>
 
   <script>
