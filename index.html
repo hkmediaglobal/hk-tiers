@@ -196,7 +196,25 @@
     .card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #FFFFFF; margin-bottom: 10px; }
     .price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; color: var(--gold-soft); margin-bottom: 10px; }
     .price span { font-size: 12px; color: var(--muted); font-weight: 600; font-family: 'Inter', sans-serif; margin-left: 4px; }
-    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.58; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.58; }
+
+    .base-box {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .base-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .base-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--ink); }
+    .base-list li::before { content: "✓ "; color: var(--gold-soft); font-weight: 800; }
 
     .toggle-row {
       display: flex;
@@ -213,8 +231,8 @@
     }
     .toggle-row input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
 
-    .card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--ink); line-height: 1.48; }
-    .card li::before { content: "— "; color: var(--gold-soft); font-weight: 800; }
+    .card ul.feats { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--ink); line-height: 1.48; }
+    .card ul.feats li::before { content: "— "; color: var(--gold-soft); font-weight: 800; }
 
     .addon-list { display: flex; flex-direction: column; gap: 8px; }
     .addon-item {
@@ -336,7 +354,7 @@
     <section id="tiers">
       <div class="sec-title">
         <h2>Packages for Brokers &amp; Dealers</h2>
-        <p>Start with a digital card, configure a custom deal-page bundle, or connect directly for VIP setup.</p>
+        <p>Start with a digital card, customize your PKR 35k–50k ads bundle, or connect directly for VIP setup.</p>
       </div>
 
       <div class="grid-3">
@@ -350,49 +368,54 @@
               <span>Include Custom Domain Setup</span>
               <input type="checkbox" id="domainToggle" onchange="updateTier1()" />
             </label>
-            <ul>
+            <ul class="feats">
               <li>Branded card with your logo &amp; colors</li>
               <li>Clickable plots, files &amp; car/property listings</li>
               <li>Installment calculator &amp; Maps pin</li>
               <li>1-tap Save Contact &amp; WhatsApp button</li>
             </ul>
           </div>
-          <a class="btn-card" id="tier1Btn" href="https://wa.me/923132532407?text=Salam%20HK%20Media%2C%20mujhe%20Tier%201%20Digital%20Property%20Card%20(PKR%206%2C999)%20order%20karna%20hai.%20Reply%20kitni%20der%20mein%20aayega%20aur%20live%20card%2024%E2%80%9348%20hours%20mein%20ready%20ho%20jayega%20na%3F" target="_blank" rel="noopener">Order Card on WhatsApp</a>
+          <a class="btn-card" id="tier1Btn" href="https://wa.me/923132532407" target="_blank" rel="noopener">Order Card on WhatsApp</a>
         </article>
 
         <article class="card best">
           <div class="badge-top">CUSTOM CALCULATOR</div>
           <div>
-            <div class="card-kicker">TIER 2 • BUILD YOUR BUNDLE</div>
-            <h3>Deal Page &amp; Ads Setup</h3>
-            <p class="card-sub">Tick what your office needs — your bundle stays between PKR 35,000 and PKR 50,000.</p>
+            <div class="card-kicker">TIER 2 • PKR 35,000 BASE</div>
+            <h3>Property Page &amp; Ads Setup</h3>
+            <p class="card-sub">Base includes setup below; tick add-ons to scale from PKR 35,000 up to PKR 50,000.</p>
+
+            <div class="base-box">
+              <div class="base-title">Included in PKR 35,000 Base</div>
+              <ul class="base-list">
+                <li>Property Landing Page</li>
+                <li>Meta Ads Setup &amp; Pixel Tracking</li>
+                <li>WhatsApp Inquiry Flow</li>
+              </ul>
+            </div>
 
             <div class="addon-list">
               <div class="addon-item">
-                <label><input type="checkbox" class="tier2-opt" data-add="12000" checked onchange="updateCalc()" />One-Page Deal Page</label>
-                <span class="addon-price">+12k</span>
-              </div>
-              <div class="addon-item">
-                <label><input type="checkbox" class="tier2-opt" data-add="8000" checked onchange="updateCalc()" />Meta Ads Setup</label>
-                <span class="addon-price">+8k</span>
-              </div>
-              <div class="addon-item">
-                <label><input type="checkbox" class="tier2-opt" data-add="3000" onchange="updateCalc()" />Pixel &amp; Tracking</label>
-                <span class="addon-price">+3k</span>
-              </div>
-              <div class="addon-item">
-                <label><input type="checkbox" class="tier2-opt" data-add="5000" onchange="updateCalc()" />Promo Videos</label>
+                <label><input type="checkbox" class="tier2-opt" data-add="5000" checked onchange="updateCalc()" />Promo Videos</label>
                 <span class="addon-price">+5k</span>
               </div>
               <div class="addon-item">
-                <label><input type="checkbox" class="tier2-opt" data-add="6000" onchange="updateCalc()" />Social Media Mgmt</label>
-                <span class="addon-price">+6k</span>
+                <label><input type="checkbox" class="tier2-opt" data-add="4000" checked onchange="updateCalc()" />Ad Creatives Pack</label>
+                <span class="addon-price">+4k</span>
+              </div>
+              <div class="addon-item">
+                <label><input type="checkbox" class="tier2-opt" data-add="4000" onchange="updateCalc()" />Monthly Social Page Run</label>
+                <span class="addon-price">+4k</span>
+              </div>
+              <div class="addon-item">
+                <label><input type="checkbox" class="tier2-opt" data-add="2000" onchange="updateCalc()" />Lead Tracker Sheet</label>
+                <span class="addon-price">+2k</span>
               </div>
             </div>
 
             <div class="calc-box">
               <span>Estimated Total</span>
-              <strong id="calcTotal">PKR 50,000</strong>
+              <strong id="calcTotal">PKR 44,000</strong>
             </div>
           </div>
           <a class="btn-card wa" id="tier2Btn" href="https://wa.me/923132532407" target="_blank" rel="noopener">Send Custom Bundle on WhatsApp</a>
@@ -404,7 +427,7 @@
             <h3>VIP Sales &amp; Growth Desk</h3>
             <div class="price">Custom <span>after chat</span></div>
             <p class="card-sub">For projects, societies, and multi-agent offices needing full campaign &amp; follow-up setup.</p>
-            <ul>
+            <ul class="feats">
               <li>Multi-agent cards &amp; project pages</li>
               <li>Ongoing Meta &amp; Instagram lead ads</li>
               <li>WhatsApp lead routing &amp; team scripts</li>
@@ -430,7 +453,7 @@
         <div class="step">
           <div class="step-num">2</div>
           <h3>We Build &amp; Connect</h3>
-          <p>Your card, one-page deal link, tracking, and ad setup go live in 24–48 hours.</p>
+          <p>Your card, property page, tracking, and ad setup go live in 24–48 hours.</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
@@ -485,10 +508,10 @@
           selected.push(el.parentElement.textContent.trim());
         }
       });
-      const total = Math.min(50000, base + extra);
+      const total = base + extra;
       document.getElementById("calcTotal").textContent = `PKR ${total.toLocaleString("en-US")}`;
       const msg = encodeURIComponent(
-        `Salam HK Media, mera Tier 2 bundle estimate PKR ${total.toLocaleString("en-US")} hai. Selected: ${selected.join(", ") || "Base Package"}.`
+        `Salam HK Media, mera Tier 2 bundle estimate PKR ${total.toLocaleString("en-US")} hai (Base 35k included). Add-ons: ${selected.join(", ") || "None"}.`
       );
       document.getElementById("tier2Btn").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     }
