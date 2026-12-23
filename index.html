@@ -322,7 +322,7 @@
       <h1>Get More Property Calls &amp; Site Visits — Without Sending 10 PDFs.</h1>
       <p>Share one clean mobile property card, run targeted ads, and turn inquiries into WhatsApp bookings in 24–48 hours.</p>
       <div class="hero-btns">
-        <a class="btn-wa" href="https://wa.me/923132532407?text=Hi%20HK%20Media%2C%20please%20share%20a%20free%20property%20card%20demo." target="_blank" rel="noopener">Book Free Demo on WhatsApp</a>
+        <a class="btn-wa" href="https://wa.me/923132532407?text=Salam%20HK%20Media%2C%20mujhe%20apni%20agency%20ke%20liye%20free%20live%20demo%20dekhna%20hai.%20Aap%20se%20kab%20baat%20ho%20sakti%20hai%3F" target="_blank" rel="noopener">Book Free Demo on WhatsApp</a>
         <a class="btn-ghost" href="#tiers">See Packages</a>
       </div>
       <div class="stats">
@@ -357,7 +357,7 @@
               <li>1-tap Save Contact &amp; WhatsApp button</li>
             </ul>
           </div>
-          <a class="btn-card" id="tier1Btn" href="https://wa.me/923132532407?text=Hi%20HK%20Media%2C%20I%20want%20Tier%201%20Digital%20Property%20Card%20(PKR%206%2C999)." target="_blank" rel="noopener">Order Card on WhatsApp</a>
+          <a class="btn-card" id="tier1Btn" href="https://wa.me/923132532407?text=Salam%20HK%20Media%2C%20mujhe%20Tier%201%20Digital%20Property%20Card%20(PKR%206%2C999)%20order%20karna%20hai.%20Reply%20kitni%20der%20mein%20aayega%20aur%20live%20card%2024%E2%80%9348%20hours%20mein%20ready%20ho%20jayega%20na%3F" target="_blank" rel="noopener">Order Card on WhatsApp</a>
         </article>
 
         <article class="card best">
@@ -392,7 +392,7 @@
 
             <div class="calc-box">
               <span>Estimated Total</span>
-              <strong id="calcTotal">PKR 35,000</strong>
+              <strong id="calcTotal">PKR 50,000</strong>
             </div>
           </div>
           <a class="btn-card wa" id="tier2Btn" href="https://wa.me/923132532407" target="_blank" rel="noopener">Send Custom Bundle on WhatsApp</a>
@@ -411,7 +411,7 @@
               <li>Direct founder consultation first</li>
             </ul>
           </div>
-          <a class="btn-card" href="https://wa.me/923132532407?text=Hi%20HK%20Media%2C%20let%27s%20discuss%20Tier%203%20VIP%20Growth%20Desk." target="_blank" rel="noopener">Chat for VIP Quote</a>
+          <a class="btn-card" href="https://wa.me/923132532407?text=Salam%20HK%20Media%2C%20Tier%203%20VIP%20Growth%20Desk%20ke%20liye%20baat%20karni%20hai." target="_blank" rel="noopener">Chat for VIP Quote</a>
         </article>
       </div>
     </section>
@@ -469,12 +469,14 @@
       const withDomain = document.getElementById("domainToggle").checked;
       const price = withDomain ? "PKR 9,999" : "PKR 6,999";
       document.getElementById("tier1Price").innerHTML = `${price} <span>one-time</span>`;
-      const msg = encodeURIComponent(`Hi HK Media, I want Tier 1 Digital Property Card (${price}).`);
+      const msg = encodeURIComponent(
+        `Salam HK Media, mujhe Tier 1 Digital Property Card (${price}) order karna hai. Reply kitni der mein aayega aur live card 24–48 hours mein ready ho jayega na?`
+      );
       document.getElementById("tier1Btn").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     }
 
     function updateCalc() {
-      const base = 15000;
+      const base = 35000;
       let extra = 0;
       const selected = [];
       document.querySelectorAll(".tier2-opt").forEach((el) => {
@@ -483,10 +485,10 @@
           selected.push(el.parentElement.textContent.trim());
         }
       });
-      const total = Math.min(50000, Math.max(35000, base + extra));
+      const total = Math.min(50000, base + extra);
       document.getElementById("calcTotal").textContent = `PKR ${total.toLocaleString("en-US")}`;
       const msg = encodeURIComponent(
-        `Hi HK Media, my Tier 2 estimate is PKR ${total.toLocaleString("en-US")}. Selected: ${selected.join(", ") || "Base"}.`
+        `Salam HK Media, mera Tier 2 bundle estimate PKR ${total.toLocaleString("en-US")} hai. Selected: ${selected.join(", ") || "Base Package"}.`
       );
       document.getElementById("tier2Btn").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     }
@@ -498,7 +500,7 @@
       const phone = document.getElementById("phoneInput").value.trim() || "Not provided";
       const calc = document.getElementById("calcTotal").textContent;
       const msg = encodeURIComponent(
-        `Hi HK Media,\nAgency: ${agency}\nCity/Area: ${area}\nPackage: ${pkg}\nTier 2 Calc: ${calc}\nMy WhatsApp: ${phone}`
+        `Salam HK Media,\nAgency: ${agency}\nCity/Area: ${area}\nPackage: ${pkg}\nTier 2 Calc: ${calc}\nMy WhatsApp: ${phone}`
       );
       window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank", "noopener");
     }
